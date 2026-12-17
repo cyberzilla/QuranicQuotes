@@ -5,7 +5,7 @@ Experience the interactive, multilingual Single Page Application (SPA) directly 
 🌐 **[https://cyberzilla.github.io/QuranicQuotes](https://cyberzilla.github.io/QuranicQuotes)**
 
 ## Overview
-This repository contains a rich and comprehensive database of 560 Islamic quotes derived from the Tafsir (exegesis) of the Holy Quran, primarily referencing the profound works of esteemed scholars such as Ibn Kathir and As-Sa'di.
+This repository contains a rich and comprehensive database of 560 Islamic quotes derived from the Tafsir (exegesis) of the Holy Quran, primarily referencing the works of esteemed scholars such as Ibn Kathir and As-Sa'di (with one entry referencing Ibn Taymiyyah's *Majmu' Al-Fatawa* alongside Ibn Kathir).
 
 Spanning the entirety of the Quran from Surah Al-Fatihah (Juz 1) to Surah An-Nas (Juz 30), this collection was thoughtfully curated to serve as the core content for a daily reminder widget application.
 
@@ -19,19 +19,24 @@ The database is fully localized and available in three languages to reach a wide
 The data is provided in two formats for maximum flexibility:
 
 ### 1. JSON Format
-Ideal for web and mobile applications using NoSQL or direct object mapping. You can directly fetch the raw data using the following endpoint links:
+Ideal for web and mobile applications using NoSQL or direct object mapping. Two equivalent schemas are provided:
+
+- **Main JSON files (`id-quotes.json`, `en-quotes.json`, `ar-quotes.json`):** Array of objects with fields `id`, `quotes`, and `reference`.
+- **Direct/Bonjour-compatible JSON files (`direct/*.json`):** Array of objects with fields `author` (reference) and `content` (quote text).
+
+You can directly fetch the raw data from the `direct/` endpoint links:
 
 - **Indonesian:** [https://cyberzilla.github.io/QuranicQuotes/direct/id-quotes.json](https://cyberzilla.github.io/QuranicQuotes/direct/id-quotes.json)
 - **Arabic:** [https://cyberzilla.github.io/QuranicQuotes/direct/ar-quotes.json](https://cyberzilla.github.io/QuranicQuotes/direct/ar-quotes.json)
 - **English:** [https://cyberzilla.github.io/QuranicQuotes/direct/en-quotes.json](https://cyberzilla.github.io/QuranicQuotes/direct/en-quotes.json)
 
 ### 2. SQLite Database (`quotes.sqlite`)
-A relational database file ready for production use. The table structure is as follows:
+A relational database file ready for production use (`quotes` table with composite `PRIMARY KEY (id, lang)`). The table structure is as follows:
 
 | Column | Data Type | Description |
 | :--- | :--- | :--- |
-| `id` | INTEGER | Unique identifier for each quote. |
-| `lang` | VARCHAR | Language code (e.g., 'id', 'ar', 'en'). |
+| `id` | TEXT | Quote identifier (`'1'` through `'560'`). Use `CAST(id AS INTEGER)` when sorting numerically. |
+| `lang` | TEXT | Language code (`'id'`, `'ar'`, or `'en'`). |
 | `quote` | TEXT | The core message or spiritual reflection. |
 | `reference` | TEXT | Surah name, verse number, and Tafsir source. |
 
